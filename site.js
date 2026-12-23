@@ -23,6 +23,17 @@ const collections = {
     ["Complex Sentences Unit Bundle","Teach relationships between ideas, clause placement, relative clauses, comma logic, and analysis writing through one predictable routine.","bundle-complex.jpg","https://www.teacherspayteachers.com/Product/Complex-Sentences-Unit-Bundle-4-Week-Grammar-Lessons-Worksheets-SPED-ESOL-17248572","4-week bundle","Grammar|SPED & ESOL","Preview the 4-week bundle"],
     ["Darius the Great Is Not Okay: Full Unit","A complete six-week novel study with curriculum, daily lesson slides, vocabulary, historical context, and assessment resources.","darius-bundle.jpg","https://www.teacherspayteachers.com/Product/Darius-the-Great-Is-Not-Okay-FULL-UNIT-BUNDLE-Analyze-Culturally-Diverse-Lit-15975780","Full-unit bundle","Grades 8–12|Novel study","Preview the full unit bundle"]
   ],
+  compoundComplex: [
+    [
+      "Compound-Complex Sentences",
+      "Students combine three ideas into one sentence, then check their work. Which two clauses can stand alone? Which one leans? Where do the commas go?",
+      "lesson-compound-complex.webp",
+      "https://www.teacherspayteachers.com/Product/Compound-Complex-Sentences-Worksheet-Lesson-Grammar-Middle-High-School-17260630",
+      "Individual lesson",
+      "Grades 6–12|9 editable slides|Worksheet + key",
+      "Preview the lesson on TpT"
+    ]
+  ],
   darius: [
     ["Six-Week Curriculum","A coherent sequence with standards-based aims, culturally responsive planning, and support for a full-class novel study.","darius-curriculum.jpg","https://www.teacherspayteachers.com/Product/Darius-the-Great-Is-Not-Okay-6-Wk-Curriculum-w-Video-Culturally-Diverse-Lit-13960417","Darius collection","6 weeks|Curriculum","Preview the six-week curriculum"],
     ["25 Days of Lesson Slides","Editable daily slides organized around Do Now, I Do, We Do, You Do, and Exit Ticket moves.","darius-slides.jpg","https://www.teacherspayteachers.com/Product/Darius-the-Great-Is-Not-Okay-Lesson-Slides-25-Days-Culturally-Diverse-Lit-15975634","Darius collection","Editable|Daily lessons","Preview the editable lesson slides"],

@@ -13,12 +13,12 @@ const trackedUrl = (url, content = "resource_guide") => {
 // Product IDs keep each cover, link and tracking label together.
 const products = {
   "15975780": {
-    "title": "Darius the Great Is Not Okay —FULL UNIT BUNDLE (Analyze Culturally Diverse Lit)",
-    "url": "https://www.teacherspayteachers.com/Product/Darius-the-Great-Is-Not-Okay-FULL-UNIT-BUNDLE-Analyze-Culturally-Diverse-Lit-15975780",
-    "cover": "tpt-15975780.avif",
+    "title": "Darius the Great Is Not Okay — FULL UNIT (Analyze Culturally Diverse Lit)",
+    "url": "https://www.teacherspayteachers.com/Product/Darius-the-Great-Is-Not-Okay-FULL-UNIT-Analyze-Culturally-Diverse-Lit-15975780",
+    "cover": "darius-preview-1.webp",
     "grades": "Grades 8–12",
-    "badge": "6-week bundle",
-    "description": "Teach the full novel with a curriculum guide, 25 days of slides, vocabulary practice and assessments.",
+    "badge": "6-week novel study",
+    "description": "Teach a specific ELA skill in every lesson with 25 days of slides, vocabulary practice and two essay options.",
     "tracking": "darius_the_great_is_not_okay_full_unit"
   },
   "17407455": {
@@ -429,7 +429,7 @@ const card = id => {
   const standalone = id === "17260630";
   const title = standalone ? "Compound-Complex Sentences" : p.title;
   const tags = standalone ? [p.grades, "9 editable slides", "Worksheet + key"] : [p.grades];
-  const cta = standalone ? "Preview the lesson" : p.badge === "Free" ? "Get it free" : p.badge.includes("bundle") ? "View bundle" : "View resource";
+  const cta = id === "15975780" ? "View full unit" : standalone ? "Preview the lesson" : p.badge === "Free" ? "Get it free" : p.badge.includes("bundle") ? "View bundle" : "View resource";
   return productLink(id, p.tracking, "resource-card", `
     <img src="${p.cover}" loading="lazy" alt="${escapeText(p.title)}">
     <div class="card-body">
@@ -457,6 +457,49 @@ document.querySelector("#featured").innerHTML = featured.map(([id,label]) =>
 document.querySelectorAll(".store-link").forEach(a => { a.href=trackedUrl(store, "store_cta"); a.target="_blank"; a.rel="noreferrer"; });
 document.querySelectorAll(".product-link").forEach(a => { a.href=trackedUrl(a.dataset.url, a.dataset.content || "featured_product"); a.target="_blank"; a.rel="noreferrer"; });
 
+function initDariusGallery() {
+  const slide = document.querySelector(".darius-slide");
+  const image = slide.querySelector("img");
+  const caption = slide.querySelector("[aria-live]");
+  const strip = document.querySelector(".darius-thumbnails");
+  const pages = [
+    ["Unit cover", image.alt],
+    ["What’s included", "Six weeks of explicit ELA skills instruction, with teaching slides, student packets, teacher keys, writing support and two essay options."],
+    ["Sample lesson", "One dinner scene, two possible motives. A 35-minute Chapter 18 lesson on inferring character motivation, with a teaching slide, student page and pacing."],
+    ["Student supports", "A Frayer model for the word ‘calamity’ and English sentence starters for discussing Babou’s motives."]
+  ];
+  function selectPage(index) {
+    const [title, description] = pages[index];
+    image.src = slide.href = buttons[index].querySelector("img").src;
+    image.alt = description;
+    caption.textContent = (index + 1) + " of " + pages.length + " · " + title;
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+  }
+  const buttons = pages.map(([title], index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", "Show page " + (index + 1) + " of " + pages.length + ", " + title);
+    button.setAttribute("aria-pressed", index === 0);
+    const thumb = new Image(2000, 1600);
+    thumb.loading = "lazy";
+    thumb.src = "darius-preview-" + (index + 1) + ".webp";
+    thumb.alt = "";
+    button.append(thumb);
+    button.addEventListener("click", () => selectPage(index));
+    button.addEventListener("keydown", event => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const step = event.key === "ArrowLeft" ? -1 : 1;
+      const next = (index + step + pages.length) % pages.length;
+      selectPage(next);
+      buttons[next].focus();
+    });
+    strip.append(button);
+    return button;
+  });
+}
+initDariusGallery();
+
 const search = document.querySelector("#search");
 const jump = document.querySelector("#jump");
 const clear = document.querySelector("#clear");
@@ -483,7 +526,8 @@ function filterCatalog() {
     if (match) total++;
   }
   for (const el of shelves) el.closest("section").hidden = !el.querySelector("a:not([hidden])");
-  document.querySelector("#darius").hidden = !!q;
+  const showPreview = words.includes("darius") && document.querySelector('#bundles [data-product="15975780"]:not([hidden])');
+  document.querySelector("#darius").hidden = !!q && !showPreview;
   document.querySelector("#signup").hidden = !!q;
   clear.hidden = !search.value;
   count.textContent = total ? total + (total === 1 ? " resource" : " resources") : "No matches. Try another term.";

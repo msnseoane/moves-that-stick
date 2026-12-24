@@ -15,7 +15,7 @@ const products = {
   "15975780": {
     "title": "Darius the Great Is Not Okay — FULL UNIT (Analyze Culturally Diverse Lit)",
     "url": "https://www.teacherspayteachers.com/Product/Darius-the-Great-Is-Not-Okay-FULL-UNIT-Analyze-Culturally-Diverse-Lit-15975780",
-    "cover": "darius-preview-1.webp",
+    "cover": "darius-cover-square.webp",
     "grades": "Grades 8–12",
     "badge": "6-week novel study",
     "description": "Teach a specific ELA skill in every lesson with 25 days of slides, vocabulary practice and two essay options.",

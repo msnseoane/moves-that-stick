@@ -254,3 +254,9 @@ footer>a{font-weight:800}
   html { scroll-behavior:auto; }
   .resource-card { transition:none; }
 }
+
+
+.note-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.teaching-note:not([hidden]){display:block;background:var(--cream);border-top:4px solid var(--teal);padding:1.5rem;line-height:1.6}
+.teaching-note strong{display:block;color:var(--plum);font: bold 1.5rem/1.2 Georgia,serif;margin-bottom:.75rem}
+.teaching-note:hover strong,.teaching-note:focus strong{text-decoration:underline}

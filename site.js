@@ -516,6 +516,8 @@ const entries = shelves.flatMap(el => Array.from(el.children, link => {
   if (p.title.includes("Sentences")) terms.push("grammar");
   return {link, text:normalize(terms.join(" "))};
 }));
+const articles = [...document.querySelectorAll('.teaching-note')];
+for (const link of articles) entries.push({link,text:normalize([...link.children].map(el=>el.textContent).join(' ')+' '+link.dataset.terms)});
 function filterCatalog() {
   const q = normalize(search.value);
   const words = q.split(" ");
@@ -529,8 +531,9 @@ function filterCatalog() {
   const showPreview = words.includes("darius") && document.querySelector('#bundles [data-product="15975780"]:not([hidden])');
   document.querySelector("#darius").hidden = !!q && !showPreview;
   document.querySelector("#signup").hidden = !!q;
+  document.querySelector("#teaching").hidden = articles.every(a=>a.hidden);
   clear.hidden = !search.value;
-  count.textContent = total ? total + (total === 1 ? " resource" : " resources") : "No matches. Try another term.";
+  count.textContent = total ? total + (total === 1 ? " result" : " results") : "No matches. Try another term.";
 }
 function resetCatalog() {
   search.value = "";
@@ -558,3 +561,4 @@ window.addEventListener("hashchange", () => {
   }
 });
 filterCatalog();
+
